@@ -1,0 +1,64 @@
+{
+  "disclosure": {
+    "version": 1,
+    "commitments": {
+      "payer": "e8e6709738f578a71963984ceb59a8941202e712a3cdc0da4525db139631b7d1",
+      "payee": "c9de3fcd3d4e7d39c27e91eee2bcf701563d5aacc9b60eedf12cf1dd1873ed15",
+      "amountXlm": "a38973d055be2e0d9ea08e9dc203a1de8720e728a4c4b3c8673a3e428ab559ee",
+      "asset": "1925598783bf27dc0da8266673458a1feb68446b3bb836ca68d21237cf01ec7e",
+      "purpose": "c8590895b681adff8a88e841c976efc4872164387cc0147fcf27fb7d7b2d9268",
+      "invoiceId": "2cc75438aaf8f72ce9e750a6340f573c7dfb99c5e4edbcccfbbd77560567c0a0",
+      "txHash": "35ce0c7a7cfafbaff818095e04ae11df54e47b462140123c4493eab724f18bd3",
+      "ledger": "970f83cd892ed27b46afc176eeb62e2f8f168e625e1ef6dd04803950c08837f8",
+      "network": "b65deba80f854bbaf8d436f1b71caf769c0fce02377f97f2e9edc2a1dcf20d5a",
+      "intentHash": "668089e3015262244e21ee1b86cd827fc0af8a4d20f2d7a7466165457a346077",
+      "timestampUtc": "9183131c25e409816c2d14837c10a035cd4464c774352497156e59d6f40ac05d"
+    },
+    "receiptRoot": "c7cd50c3341492ff0fcbde247a61e9f13a2cc3e0fc20d238f63b3411d9201f28",
+    "disclosed": {
+      "amountXlm": {
+        "value": "5",
+        "salt": "00df4f4d458c1f6e3c88607efa6cd057"
+      },
+      "asset": {
+        "value": "XLM",
+        "salt": "ad76085f13bb68b7392a00a51c6eb68d"
+      },
+      "purpose": {
+        "value": "API credits for research agent",
+        "salt": "22e9142d55d3576e1da1776e682689e0"
+      },
+      "txHash": {
+        "value": "738aa699e4259bdebd16026f51b40559d8b230c4575e603f6abd4c3434918110",
+        "salt": "60aae92a428b8289a1c877f42307992b"
+      },
+      "ledger": {
+        "value": "6432239",
+        "salt": "c726d46f943c8f041faa709300ac75fa"
+      },
+      "network": {
+        "value": "testnet",
+        "salt": "a50dd8257cfd0f8bc8603066c321aee4"
+      }
+    }
+  },
+  "verdict": {
+    "valid": true,
+    "rootMatches": true,
+    "fields": {
+      "amountXlm": true,
+      "asset": true,
+      "purpose": true,
+      "txHash": true,
+      "ledger": true,
+      "network": true
+    },
+    "hiddenFields": [
+      "payer",
+      "payee",
+      "invoiceId",
+      "intentHash",
+      "timestampUtc"
+    ]
+  }
+}

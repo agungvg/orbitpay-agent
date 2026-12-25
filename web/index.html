@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitPay — guardrailed agent payments on Stellar</title>
+<meta name="description" content="AI agents that can pay, inside owner-set caps, allowlists and a kill switch. Hash-bound memos and selectively-disclosable receipts on Stellar testnet.">
+<style>
+  :root{--paper:#f4f1ea;--ink:#10151c;--muted:#5c6470;--gold:#9a7b14;--line:#d8d2c4;--ok:#14663c;--no:#a02c1d;--panel:#fbf9f4}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  header{display:flex;align-items:center;gap:14px;padding:22px 0 14px;border-bottom:2px solid var(--ink)}
+  header svg{width:52px;height:52px;flex:none}
+  .brand{font:700 22px Georgia,"Times New Roman",serif;letter-spacing:.02em}
+  .brand small{display:block;font:400 12px/1.3 ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+  nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
+  h1{font:700 clamp(34px,7vw,58px)/1.08 Georgia,"Times New Roman",serif;margin:44px 0 16px;max-width:14ch}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:19px;max-width:58ch;color:#2a313b}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 6px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+  .facts b{font-size:20px;display:block;font-family:Georgia,serif}
+  h2{font:700 27px Georgia,serif;margin:52px 0 6px}
+  h2 .no{color:var(--gold);font-size:15px;font-family:ui-monospace,monospace;vertical-align:6px;margin-right:10px}
+  .sub{color:var(--muted);max-width:62ch;margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel)}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:600 11.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  td.mono,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+  .ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+  a{color:var(--gold)}
+  .play{border:1.5px solid var(--ink);background:var(--panel);padding:20px}
+  .play label{display:block;font:600 11.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  .play label:first-child{margin-top:0}
+  .play input[type=text],.play input[type=number],.play select{width:100%;padding:11px 12px;font:16px ui-monospace,monospace;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:600}
+  .switch input{width:22px;height:22px;accent-color:var(--no)}
+  #verdict{margin-top:20px;padding:14px 16px;border-left:4px solid var(--ok);background:#eef4ee;font-family:ui-monospace,monospace;font-size:14px}
+  #verdict.denied{border-color:var(--no);background:#f7ece9}
+  button{margin-top:16px;padding:12px 20px;background:var(--ink);color:var(--paper);border:0;font:600 15px inherit;cursor:pointer}
+  button:active{transform:translateY(1px)}
+  pre{background:var(--ink);color:#e8e3d5;padding:18px;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,monospace}
+  .tools{columns:2;column-gap:36px;padding-left:18px}
+  .tools li{margin-bottom:8px;break-inside:avoid}
+  footer{margin-top:64px;padding-top:16px;border-top:2px solid var(--ink);color:var(--muted);font-size:13.5px}
+  @media(max-width:560px){nav{display:none}.row{grid-template-columns:1fr}.tools{columns:1}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 512 512" aria-label="OrbitPay logo"><circle cx="256" cy="256" r="246" fill="#0d141d"/><circle cx="256" cy="256" r="238" fill="none" stroke="#c9a227" stroke-width="7"/><circle cx="256" cy="256" r="215" fill="none" stroke="#e8e3d5" stroke-opacity=".55" stroke-width="2.5"/><ellipse cx="256" cy="256" rx="174" ry="77" fill="none" stroke="#e8e3d5" stroke-width="8" transform="rotate(-22 256 256)"/><polygon points="256,179 278,234 333,256 278,278 256,333 234,278 179,256 234,234" fill="#f5f0e1"/><circle cx="256" cy="256" r="12" fill="#c9a227"/><circle cx="393" cy="163" r="20" fill="#c9a227" stroke="#0b0f14" stroke-width="5"/><circle cx="393" cy="163" r="7.5" fill="#f5f0e1"/></svg>
+  <div class="brand">OrbitPay<small>agent payments · stellar</small></div>
+  <nav><a href="#evidence">Evidence</a><a href="#playground">Playground</a><a href="#receipt">Receipt</a><a href="#run">Run it</a></nav>
+</header>
+
+<h1>Your agent can pay. <em>Inside limits you set.</em></h1>
+<p class="lede">OrbitPay gives an AI agent a Stellar wallet with owner-written guardrails: per-transaction and daily caps, a destination allowlist, an asset list and a kill switch. Every payment intent is hashed into the on-chain memo, and every settled payment issues a receipt you can disclose field-by-field. A denied intent is never signed.</p>
+
+<div class="facts">
+  <span><b>2</b>real testnet payments settled</span>
+  <span><b>4</b>payments denied by policy, unsigned</span>
+  <span><b>6</b>MCP tools for any agent</span>
+  <span><b>12</b>unit tests passing</span>
+</div>
+
+<h2 id="evidence"><span class="no">01</span>On-chain evidence, not screenshots</h2>
+<p class="sub">Fresh friendbot-funded testnet accounts, one policy (25 XLM per transaction, 30 XLM per day, one allowlisted vendor). Two payments settled; four were stopped by policy before signing. Verify any row on the explorer, or re-check Horizon live from this page.</p>
+<table>
+  <tr><th>Step</th><th>Result</th><th>Detail</th><th>Verify</th></tr>
+  <tr><td>Pay vendor 5 XLM — “API credits for research agent”</td><td class="ok">SETTLED</td><td class="mono">ledger 6432239 · memo = sha256(intent)</td><td><a href="https://stellar.expert/explorer/testnet/tx/738aa699e4259bdebd16026f51b40559d8b230c4575e603f6abd4c3434918110">738aa699…</a></td></tr>
+  <tr><td>Pay vendor 40 XLM</td><td class="no">PER_TX_CAP</td><td class="mono">over 25 XLM cap — never signed</td><td>—</td></tr>
+  <tr><td>Pay non-allowlisted account 5 XLM</td><td class="no">NOT_ALLOWLISTED</td><td class="mono">destination not on owner list</td><td>—</td></tr>
+  <tr><td>Pay vendor 5 XLM with kill switch on</td><td class="no">KILL_SWITCH</td><td class="mono">all agent payments halted</td><td>—</td></tr>
+  <tr><td>Pay vendor 12.5 XLM — “Dataset license”</td><td class="ok">SETTLED</td><td class="mono">ledger 6432240 · memo binding verified</td><td><a href="https://stellar.expert/explorer/testnet/tx/7ec8854cbd2365ac02e92f0b4f242e6c926b8966a39d24afbe83e003b363d68c">7ec8854c…</a></td></tr>
+  <tr><td>Pay vendor 20 XLM (17.5 already spent today)</td><td class="no">DAILY_CAP</td><td class="mono">would reach 37.5 of 30 XLM/day</td><td>—</td></tr>
+</table>
+<p class="mono" style="margin-top:14px">agent&nbsp; GA7HHCO7G3MUS5UWFCUVWDFFL6CWMBKPUO5GOVSITB4XZV6WE7K7YNFK<br>
+vendor GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE</p>
+<button id="livecheck" type="button">Re-verify both transactions on Horizon, live</button>
+<p id="liveout" class="mono" aria-live="polite"></p>
+
+<h2 id="playground"><span class="no">02</span>Try to break the policy</h2>
+<p class="sub">The same rules the agent runs, in your browser. Caps: 25 XLM per transaction, 30 XLM per day, 17.5 XLM already spent today. Only the vendor is allowlisted.</p>
+<div class="play">
+  <div class="row">
+    <div><label for="amt">Amount (XLM)</label><input id="amt" type="number" value="5" min="0" step="0.5"></div>
+    <div><label for="dest">Destination</label>
+      <select id="dest"><option value="vendor">Vendor (allowlisted)</option><option value="stranger">Stranger (not allowlisted)</option></select></div>
+  </div>
+  <label for="purpose">Purpose (bound into the memo hash)</label>
+  <input id="purpose" type="text" value="API credits for research agent">
+  <div class="switch"><input id="kill" type="checkbox"><span>Kill switch</span></div>
+  <div id="verdict" aria-live="polite"></div>
+</div>
+
+<h2 id="receipt"><span class="no">03</span>Receipts you can disclose selectively</h2>
+<p class="sub">Each receipt field is committed with its own random salt: <span class="mono">sha256(salt | field | value)</span>. Reveal amount, purpose and tx hash to an auditor; payer, payee and invoice stay hidden behind their commitments. This is salted commitments, honestly labelled — not zero-knowledge.</p>
+<table>
+  <tr><th>Field</th><th>Disclosed value</th><th>Check</th></tr>
+  <tr><td class="mono">amountXlm</td><td>5</td><td class="ok">commitment ✓</td></tr>
+  <tr><td class="mono">purpose</td><td>API credits for research agent</td><td class="ok">commitment ✓</td></tr>
+  <tr><td class="mono">txHash</td><td class="mono">738aa699…4918110</td><td class="ok">commitment ✓</td></tr>
+  <tr><td class="mono">ledger / network</td><td>6432239 / testnet</td><td class="ok">commitment ✓</td></tr>
+  <tr><td class="mono">payer · payee · invoiceId · intentHash · timestamp</td><td class="mono">hidden — commitment only</td><td>—</td></tr>
+</table>
+<p class="mono" style="margin-top:12px">receipt root c7cd50c3341492ff0fcbde247a61e9f13a2cc3e0fc20d238f63b3411d9201f28</p>
+
+<h2><span class="no">04</span>Built for agents, controlled by owners</h2>
+<p class="sub">An MCP server (stdio JSON-RPC) plus a CLI. The agent proposes; the policy disposes. The secret key never appears in tool output.</p>
+<ul class="tools">
+  <li><span class="mono">stellar_policy</span> — caps, allowlist, kill switch, spend</li>
+  <li><span class="mono">stellar_evaluate</span> — dry-run an intent, sign nothing</li>
+  <li><span class="mono">stellar_pay</span> — settle if policy allows</li>
+  <li><span class="mono">stellar_balance</span> — account balances</li>
+  <li><span class="mono">stellar_disclose</span> — reveal chosen receipt fields</li>
+  <li><span class="mono">stellar_verify_receipt</span> — check a disclosure</li>
+</ul>
+
+<h2 id="run"><span class="no">05</span>Run it yourself</h2>
+<pre>git clone https://github.com/agungvg/orbitpay-agent
+cd orbitpay-agent &amp;&amp; npm install &amp;&amp; npm test
+npm run build
+node dist/src/cli.js keygen     # testnet keypair → .secrets/ (mode 600)
+node dist/src/cli.js fund       # friendbot
+node dist/src/cli.js allow G…   # allowlist a destination
+node dist/src/cli.js pay --to G… --amount 5 \
+  --purpose "API credits" --invoice inv-1
+npm run mcp                     # MCP server on stdio</pre>
+
+<footer>OrbitPay — built for Stellar Hacks: Full Orbit. Testnet evidence above; mainnet is opt-in config, never a default. MIT licensed. Honest limits: policy state is a local file, receipts are salted commitments (not ZK), and a compromised host key is out of scope — the guardrails bound what a <em>misbehaving agent</em> can do with a working key.</footer>
+</div>
+<script>
+const SPENT=17.5, PER_TX=25, DAILY=30;
+const $=id=>document.getElementById(id);
+function judge(){
+  const amt=parseFloat($('amt').value), dest=$('dest').value, kill=$('kill').checked, purpose=$('purpose').value.trim();
+  let code,msg,ok=false;
+  if(kill){code='KILL_SWITCH';msg='kill switch is on — all agent payments are halted';}
+  else if(!(amt>0)){code='INVALID_AMOUNT';msg='amount must be positive';}
+  else if(dest!=='vendor'){code='NOT_ALLOWLISTED';msg='destination is not on the owner allowlist';}
+  else if(!purpose){code='PURPOSE_REQUIRED';msg='policy requires a purpose on every payment';}
+  else if(amt>PER_TX){code='PER_TX_CAP';msg=amt+' XLM exceeds per-transaction cap of '+PER_TX+' XLM';}
+  else if(SPENT+amt>DAILY){code='DAILY_CAP';msg='daily spend would reach '+(SPENT+amt)+' XLM, over the '+DAILY+' XLM daily cap';}
+  else{ok=true;code='OK';msg='within policy — intent hashed into memo, signed, submitted';}
+  const v=$('verdict');v.className=ok?'':'denied';
+  v.textContent=(ok?'✓ ALLOWED · ':'✕ DENIED · ')+code+' — '+msg+(ok?'':' · no transaction is built or signed');
+}
+['amt','dest','purpose','kill'].forEach(id=>$(id).addEventListener('input',judge));judge();
+$('livecheck').addEventListener('click',async()=>{
+  const out=$('liveout');out.textContent='querying horizon-testnet.stellar.org…';
+  const hashes=['738aa699e4259bdebd16026f51b40559d8b230c4575e603f6abd4c3434918110','7ec8854cbd2365ac02e92f0b4f242e6c926b8966a39d24afbe83e003b363d68c'];
+  try{
+    const lines=[];
+    for(const h of hashes){
+      const r=await fetch('https://horizon-testnet.stellar.org/transactions/'+h);
+      const t=await r.json();
+      lines.push(h.slice(0,12)+'… successful='+t.successful+' ledger='+t.ledger+' memo_type='+t.memo_type);
+    }
+    out.textContent=lines.join('  ·  ');
+  }catch(e){out.textContent='Horizon unreachable from this browser right now — use the explorer links above.';}
+});
+</script>
+</body>
+</html>

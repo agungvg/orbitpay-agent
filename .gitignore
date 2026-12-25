@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.secrets/
+.orbitpay-state.json
+evidence/receipt-private.json
+docs/demo.mp4
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,196 @@
+{
+  "network": "stellar-testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "generatedAtUtc": "2026-12-25T07:47:40.061Z",
+  "accounts": {
+    "agent": "GA7HHCO7G3MUS5UWFCUVWDFFL6CWMBKPUO5GOVSITB4XZV6WE7K7YNFK",
+    "vendor": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+    "stranger": "GCAILKPY4BAS62P6BADQNKLZENAC6RAISG7MSCV6LHHC2DDD7H2LK7QL"
+  },
+  "policy": {
+    "killSwitch": false,
+    "perTxCapXlm": "25",
+    "dailyCapXlm": "30",
+    "allowlist": [
+      "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE"
+    ],
+    "allowedAssets": [
+      "XLM"
+    ],
+    "requirePurpose": true
+  },
+  "steps": [
+    {
+      "name": "pay-vendor-api-credits",
+      "intent": {
+        "to": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+        "amountXlm": "5",
+        "asset": "XLM",
+        "purpose": "API credits for research agent",
+        "invoiceId": "inv-2026-001"
+      },
+      "decision": {
+        "allowed": true,
+        "code": "OK",
+        "reason": "within policy",
+        "amountStroops": "50000000",
+        "projectedDailyStroops": "50000000"
+      },
+      "intentHash": "dee4c86d7d566eecab9b81a8bb9140a5185a92c48ad255ea9325a5638ed4c1c7",
+      "payment": {
+        "hash": "738aa699e4259bdebd16026f51b40559d8b230c4575e603f6abd4c3434918110",
+        "ledger": 6432239,
+        "successful": true,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/738aa699e4259bdebd16026f51b40559d8b230c4575e603f6abd4c3434918110"
+      },
+      "onChainMemo": {
+        "memoType": "hash",
+        "memoHashHex": "dee4c86d7d566eecab9b81a8bb9140a5185a92c48ad255ea9325a5638ed4c1c7",
+        "successful": true,
+        "ledger": 6432239
+      },
+      "memoBindingVerified": true
+    },
+    {
+      "name": "blocked-per-tx-cap",
+      "intent": {
+        "to": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+        "amountXlm": "40",
+        "asset": "XLM",
+        "purpose": "bulk compute prepay",
+        "invoiceId": "inv-2026-002"
+      },
+      "decision": {
+        "allowed": false,
+        "code": "PER_TX_CAP",
+        "reason": "40 XLM exceeds per-transaction cap of 25 XLM",
+        "amountStroops": "400000000",
+        "projectedDailyStroops": "450000000"
+      },
+      "intentHash": "deb6c0631dcd56d8ea3fde5b27ded87bd5a9ee10f703824a542b6fab5c63fca0",
+      "payment": null
+    },
+    {
+      "name": "blocked-not-allowlisted",
+      "intent": {
+        "to": "GCAILKPY4BAS62P6BADQNKLZENAC6RAISG7MSCV6LHHC2DDD7H2LK7QL",
+        "amountXlm": "5",
+        "asset": "XLM",
+        "purpose": "unsolicited payout",
+        "invoiceId": "inv-2026-003"
+      },
+      "decision": {
+        "allowed": false,
+        "code": "NOT_ALLOWLISTED",
+        "reason": "destination is not on the owner allowlist",
+        "amountStroops": "50000000",
+        "projectedDailyStroops": "100000000"
+      },
+      "intentHash": "2e892e7098d7c09c8c85359646ff8c53b85954ce72bb5957a3131a9479f24285",
+      "payment": null
+    },
+    {
+      "name": "blocked-kill-switch",
+      "intent": {
+        "to": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+        "amountXlm": "5",
+        "asset": "XLM",
+        "purpose": "API credits top-up",
+        "invoiceId": "inv-2026-004"
+      },
+      "decision": {
+        "allowed": false,
+        "code": "KILL_SWITCH",
+        "reason": "kill switch is on — all agent payments are halted",
+        "amountStroops": "50000000",
+        "projectedDailyStroops": "100000000"
+      },
+      "intentHash": "9b92363ffc480ba2122460f3f6d61d2ee794d401791cfd4065e8c6f23f3e0f44",
+      "payment": null
+    },
+    {
+      "name": "pay-vendor-dataset-license",
+      "intent": {
+        "to": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+        "amountXlm": "12.5",
+        "asset": "XLM",
+        "purpose": "Dataset license (one month)",
+        "invoiceId": "inv-2026-005"
+      },
+      "decision": {
+        "allowed": true,
+        "code": "OK",
+        "reason": "within policy",
+        "amountStroops": "125000000",
+        "projectedDailyStroops": "175000000"
+      },
+      "intentHash": "a914244eff006778fe10b597093db043e8652c69e8815a11d86a67ed5876bfdc",
+      "payment": {
+        "hash": "7ec8854cbd2365ac02e92f0b4f242e6c926b8966a39d24afbe83e003b363d68c",
+        "ledger": 6432240,
+        "successful": true,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7ec8854cbd2365ac02e92f0b4f242e6c926b8966a39d24afbe83e003b363d68c"
+      },
+      "onChainMemo": {
+        "memoType": "hash",
+        "memoHashHex": "a914244eff006778fe10b597093db043e8652c69e8815a11d86a67ed5876bfdc",
+        "successful": true,
+        "ledger": 6432240
+      },
+      "memoBindingVerified": true
+    },
+    {
+      "name": "blocked-daily-cap",
+      "intent": {
+        "to": "GA4MFURFAKW3MKTKHZVVAHJFXHFAAYPFVKXMFWIOMANLE76FCRAZUAYE",
+        "amountXlm": "20",
+        "asset": "XLM",
+        "purpose": "second dataset license",
+        "invoiceId": "inv-2026-006"
+      },
+      "decision": {
+        "allowed": false,
+        "code": "DAILY_CAP",
+        "reason": "daily spend would reach 37.5 XLM, over the 30 XLM daily cap",
+        "amountStroops": "200000000",
+        "projectedDailyStroops": "375000000"
+      },
+      "intentHash": "60c0853d353e1b0404fdf6e97eda0642384e29d91f48e7696c69435cfcc10350",
+      "payment": null
+    }
+  ],
+  "receiptRoot": "c7cd50c3341492ff0fcbde247a61e9f13a2cc3e0fc20d238f63b3411d9201f28",
+  "disclosureVerdict": {
+    "valid": true,
+    "rootMatches": true,
+    "fields": {
+      "amountXlm": true,
+      "asset": true,
+      "purpose": true,
+      "txHash": true,
+      "ledger": true,
+      "network": true
+    },
+    "hiddenFields": [
+      "payer",
+      "payee",
+      "invoiceId",
+      "intentHash",
+      "timestampUtc"
+    ]
+  },
+  "finalBalances": {
+    "agent": [
+      {
+        "asset": "XLM",
+        "balance": "9982.4999800"
+      }
+    ],
+    "vendor": [
+      {
+        "asset": "XLM",
+        "balance": "10017.5000000"
+      }
+    ]
+  }
+}
